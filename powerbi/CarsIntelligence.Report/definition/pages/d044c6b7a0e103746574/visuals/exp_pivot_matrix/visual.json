@@ -7,7 +7,7 @@
     "z": 7000,
     "height": 774,
     "width": 444,
-    "tabOrder": 7000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -159,7 +159,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -208,7 +208,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             }
@@ -234,7 +234,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F8FAFC'"
                     }
                   }
                 }
@@ -245,7 +245,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E293B'"
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
@@ -256,7 +256,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E293B'"
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
@@ -272,7 +272,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             }
@@ -409,7 +409,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'OEM Brand & Powertrain Scorecard Matrix'"
+                  "Value": "'OEM Brand & Powertrain Scorecard'"
                 }
               }
             },
@@ -454,7 +454,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean Performance Index (0-100) by OEM & Fuel Group'"
+                  "Value": "'Mean Performance Index (0-100) by OEM & Fuel Group · Click row to inspect'"
                 }
               }
             },
@@ -634,7 +634,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
                 }
               }
             },
@@ -662,6 +662,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scorecard matrix showing Mean Performance Index (0 to 100) by OEM Brand row and Powertrain column.'"
                 }
               }
             }

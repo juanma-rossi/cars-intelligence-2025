@@ -113,6 +113,27 @@
     },
     "cardVisual": {
       "*": {
+        "label": [
+          {
+            "position": "belowValue",
+            "fontSize": 11,
+            "fontColor": {
+              "solid": {
+                "color": "#475569"
+              }
+            }
+          }
+        ],
+        "outline": [
+          {
+            "show": false
+          }
+        ],
+        "borderCustom": [
+          {
+            "show": false
+          }
+        ],
         "accentBar": [
           {
             "show": true,

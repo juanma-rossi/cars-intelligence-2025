@@ -7,7 +7,7 @@
     "z": 9000,
     "height": 774,
     "width": 444,
-    "tabOrder": 9000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "tableEx",
@@ -179,14 +179,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, sans-serif'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, sans-serif'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -257,7 +257,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -390,7 +390,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 Models Ranked by Value Index (0-100)'"
+                  "Value": "'Top 10 Best-Value Models Ranked by Value Index (0-100)'"
                 }
               }
             },
@@ -598,6 +598,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Leaderboard table displaying the Top 10 Best-Value models with Brand, Model, Horsepower, MSRP, and Value Index.'"
                 }
               }
             }

@@ -191,6 +191,135 @@ class TestPagesAndIntro(unittest.TestCase):
         self.assertGreaterEqual(len(img_urls), 6, "Expected at least 6 real car image tags in html/index.html")
         self.assertNotIn("\\$", text, "html/index.html should not contain escaped dollar signs")
 
+    def test_pages_01_to_04_ux_ui_kpi_no_collision_and_theme_palette(self):
+        """Verify all 16 KPI cards on Pages 01-04 prevent label/value overlap and all 60 visuals avoid off-theme colors."""
+        analytical_pages = [
+            ("01_MarketOverview", self.page1),
+            ("02_PerformanceLab", self.page2),
+            ("03_ValueIntelligence", self.page3),
+            ("04_VehicleExplorer", self.page4),
+        ]
+        for label, page in analytical_pages:
+            cards = [v for v in page.visuals if v.visual_type == "cardVisual"]
+            self.assertEqual(len(cards), 4, f"{label} expected 4 KPI cards")
+            for card in cards:
+                c_str = json.dumps(card.data)
+                self.assertIn("'belowValue'", c_str, f"{label}:{card.id} must use camelCase 'belowValue'")
+                self.assertNotIn("'BelowValue'", c_str, f"{label}:{card.id} must not use PascalCase 'BelowValue'")
+                self.assertIn('"outline"', c_str, f"{label}:{card.id} must explicitly disable outline")
+                self.assertIn('"paddingIndividual"', c_str, f"{label}:{card.id} must configure paddingIndividual")
+            for v in page.visuals:
+                v_str = json.dumps(v.data).upper()
+                self.assertNotIn("#0D9488", v_str, f"{label}:{v.id} contains off-theme hex #0D9488")
+                self.assertNotIn("#D97706", v_str, f"{label}:{v.id} contains off-theme hex #D97706")
+
+    def test_pages_01_to_04_page_navigator_anti_truncation_and_states(self):
+        """Verify all 4 analytical page navigators prevent tab truncation and define default, hover, press, and selected states."""
+        for label, page in [
+            ("01_MarketOverview", self.page1),
+            ("02_PerformanceLab", self.page2),
+            ("03_ValueIntelligence", self.page3),
+            ("04_VehicleExplorer", self.page4),
+        ]:
+            nav = next(v for v in page.visuals if v.visual_type == "pageNavigator")
+            n_str = json.dumps(nav.data)
+            self.assertIn('"7.5D"', n_str, f"{label}:{nav.id} must use compact 7.5D font to prevent truncation")
+            self.assertIn('"3L"', n_str, f"{label}:{nav.id} must use compact 3L cellPadding")
+            for state_id in ('"default"', '"hover"', '"press"', '"selected"'):
+                self.assertIn(state_id, n_str, f"{label}:{nav.id} missing {state_id} interaction state")
+
+    def test_pages_01_to_04_slicers_alignment_search_and_interactions(self):
+        """Verify all 16 slicers align to Bento Column 2 (right=948), enable search on high-cardinality fields, and wire 48 DataFilter interactions."""
+        for label, page in [
+            ("01_MarketOverview", self.page1),
+            ("02_PerformanceLab", self.page2),
+            ("03_ValueIntelligence", self.page3),
+            ("04_VehicleExplorer", self.page4),
+        ]:
+            interactions = page.data.get("visualInteractions", [])
+            data_filters = [it for it in interactions if it.get("type") == "DataFilter"]
+            self.assertEqual(len(data_filters), 48, f"{label} expected 48 DataFilter interactions")
+            slicers = sorted([v for v in page.visuals if v.visual_type == "slicer"], key=lambda s: s.x)
+            self.assertEqual([s.x for s in slicers], [36, 270, 489, 708])
+            self.assertEqual(slicers[-1].right, 948, f"{label} rightmost slicer should align to Col 2 right=948")
+            for s in slicers:
+                s_str = json.dumps(s.data)
+                self.assertIn('"selectAllCheckboxEnabled"', s_str)
+                bindings = extract_visual_bindings(s.data)
+                if ("Column", "DimCompany", "Company") in bindings or ("Column", "FactVehicle", "Vehicle Display Name") in bindings:
+                    self.assertIn('"selfFilterEnabled"', s_str, f"{label}:{s.id} high-cardinality slicer should enable search")
+
+    def test_pages_01_to_04_accessibility_alt_text_and_unique_tab_order(self):
+        """Verify 100% of visuals (60/60) on Pages 01-04 define descriptive altText and 15 unique positive tabOrder values per page."""
+        for label, page in [
+            ("01_MarketOverview", self.page1),
+            ("02_PerformanceLab", self.page2),
+            ("03_ValueIntelligence", self.page3),
+            ("04_VehicleExplorer", self.page4),
+        ]:
+            tab_orders = []
+            for v in page.visuals:
+                to = v.data.get("position", {}).get("tabOrder", 0)
+                self.assertGreater(to, 0, f"{label}:{v.id} tabOrder must be > 0")
+                tab_orders.append(to)
+                alt_lit = (
+                    v.data.get("visual", {})
+                    .get("visualContainerObjects", {})
+                    .get("general", [{}])[0]
+                    .get("properties", {})
+                    .get("altText", {})
+                    .get("expr", {})
+                    .get("Literal", {})
+                    .get("Value", "")
+                ).strip("'")
+                self.assertGreaterEqual(len(alt_lit), 30, f"{label}:{v.id} missing descriptive altText")
+            self.assertEqual(len(set(tab_orders)), 15, f"{label} must have 15 strictly unique tabOrder values, got {tab_orders}")
+
+    def test_home_page_english_cohesion_and_accessibility(self):
+        """Verify 00_Home and html/index.html are 100% English, cohesive with Pages 01-04, and accessible."""
+        home_dump = json.dumps(self.page0.data) + "".join(json.dumps(v.data) for v in self.page0.visuals)
+        for es_phrase in ("ARQUITECTURA", "Abrir Hoja", "Plataforma analítica", "Selecciona cualquiera"):
+            self.assertNotIn(es_phrase, home_dump, f"00_Home still contains Spanish text: {es_phrase}")
+        self.assertNotIn("#0D9488", home_dump.upper(), "00_Home should use official theme palette colors")
+
+        nav0 = next(v for v in self.page0.visuals if v.visual_type == "pageNavigator")
+        self.assertIn('"7.5D"', json.dumps(nav0.data))
+        self.assertIn('"3L"', json.dumps(nav0.data))
+
+        for card in [v for v in self.page0.visuals if v.visual_type == "cardVisual"]:
+            c_str = json.dumps(card.data)
+            self.assertIn("'belowValue'", c_str)
+            self.assertNotIn("'BelowValue'", c_str)
+            self.assertEqual(card.height, 116)
+
+        for btn in [v for v in self.page0.visuals if v.visual_type == "actionButton"]:
+            b_str = json.dumps(btn.data)
+            self.assertIn("Explore ", b_str)
+            self.assertIn('"shadowBlur"', b_str)
+
+        tab_orders = []
+        for v in self.page0.visuals:
+            to = v.data.get("position", {}).get("tabOrder", 0)
+            self.assertGreater(to, 0)
+            tab_orders.append(to)
+            alt_lit = (
+                v.data.get("visual", {})
+                .get("visualContainerObjects", {})
+                .get("general", [{}])[0]
+                .get("properties", {})
+                .get("altText", {})
+                .get("expr", {})
+                .get("Literal", {})
+                .get("Value", "")
+            ).strip("'")
+            self.assertGreaterEqual(len(alt_lit), 30, f"00_Home:{v.id} missing descriptive altText")
+        self.assertEqual(len(set(tab_orders)), 12, "00_Home must have 12 strictly unique tabOrder values")
+
+        html_text = open(os.path.join(REPO_ROOT, "html", "index.html"), "r", encoding="utf-8").read()
+        self.assertIn('<html lang="en">', html_text)
+        for es_html in ("Vehículos Auditados", "Las 4 Hojas Analíticas", "Mostrando 6 de 6"):
+            self.assertNotIn(es_html, html_text)
+
 
 if __name__ == "__main__":
     unittest.main()

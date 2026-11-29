@@ -7,7 +7,7 @@
     "z": 9000,
     "height": 774,
     "width": 444,
-    "tabOrder": 9000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "tableEx",
@@ -174,7 +174,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "3.5D"
                 }
               }
             }
@@ -233,17 +233,6 @@
       "values": [
         {
           "properties": {
-            "fontColorPrimary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1E293B'"
-                    }
-                  }
-                }
-              }
-            },
             "backColorPrimary": {
               "solid": {
                 "color": {
@@ -255,7 +244,18 @@
                 }
               }
             },
-            "fontColorSecondary": {
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
               "solid": {
                 "color": {
                   "expr": {
@@ -266,12 +266,12 @@
                 }
               }
             },
-            "backColorSecondary": {
+            "fontColorSecondary": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F8FAFC'"
+                      "Value": "'#1E293B'"
                     }
                   }
                 }
@@ -420,7 +420,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 Models Ranked by Composite Performance Index'"
+                  "Value": "'Top 10 Models Ranked by Composite Performance Index (0-100)'"
                 }
               }
             },
@@ -628,6 +628,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Leaderboard table listing the Top 10 highest-scoring performance models with Brand, Model, Fuel, HP, Vmax, 0-100 sprint, and Performance Index.'"
                 }
               }
             }

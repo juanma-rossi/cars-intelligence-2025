@@ -1,116 +1,107 @@
 # Cars Intelligence 2025
 
-Proyecto de inteligencia de mercado y rendimiento automotriz, construido como experiencia analítica inmersiva sobre el dataset [Cars Datasets (2025)](https://www.kaggle.com/datasets/abdulmalik1518/cars-datasets-2025).
+An executive **Automotive Market, Performance & Valuation Intelligence** suite built on the [Cars Datasets (2025)](https://www.kaggle.com/datasets/abdulmalik1518/cars-datasets-2025) catalog.
 
-**Stack:** Power BI · DAX · SVG · HTML/CSS · MCP · GitHub
+**Stack:** Power BI (PBIP + TMDL) · DAX · Power Query (M) · HTML/CSS · MCP · GitHub Actions CI
 
 <p align="center">
-  <img src="docs/assets/html-portal-preview.png" alt="Cars Intelligence 2025 — Interactive HTML Portal" width="640" />
+  <img src="docs/assets/html-portal-preview.png" alt="Cars Intelligence 2025 — Interactive Light Editorial Web Portal" width="640" />
 </p>
 
-## Objetivo
+## Objective
 
-Transformar el dataset crudo en una interfaz de **Automotive Market & Performance Intelligence**: no un catálogo de autos, sino una herramienta para explorar precio, prestaciones, motorización y posicionamiento relativo de cada vehículo frente al mercado.
+Transform raw automotive catalog records into an interactive **Automotive Market & Performance Intelligence** platform—designed not as a static brochure, but as a decision-support tool to evaluate MSRP positioning, powertrain performance, electrification mix, and hedonic fair-price arbitrage across every model in the market.
 
-## Estado actual
+## Project Status
 
-🟢 **Checkpoints 1–10 completos — Proyecto finalizado y listo para portafolio** (`00_Home` en tema claro minimalista, 4 hojas analíticas Power BI `1920×1080`, Portal Web `html/index.html`, validador MCP + CI GitHub Actions y documentación final)
+🟢 **Checkpoints 1–10 Complete — Production-Ready Portfolio Release** (Unified Light Enterprise `#F8FAFC` design system across `00_Home`, 4 Full HD `1920×1080` analytical pages, companion web portal `html/index.html`, MCP/TMDL validator + GitHub Actions CI, and full WCAG accessibility audit)
 
-| Checkpoint | Objetivo | Estado |
+| Checkpoint | Deliverable | Status |
 |---|---|---|
-| 1 | Repositorio, estructura PBIP, staging inicial | ✅ |
-| 2 | Limpieza y normalización (Price, HP, Performance, Seats, Fuel, CC/Battery) | ✅ |
-| 3 | Modelo dimensional (`DimCompany`, `DimFuel`, `DimEngine`, `DimPriceSegment` → `FactVehicle`) | ✅ |
-| 4 | Auditoría de calidad de datos (`qa_Cars_Audit`, detección de duplicados) | ✅ |
-| 5 | Scores de rendimiento y valor (`Performance Index`, `Value Index`, `Market Position`) y regresión hedónica | ✅ |
-| 6 | Design System y 5 páginas Power BI (`00_Home` tema claro minimalista con `actionButton` + `01_MarketOverview`, `02_PerformanceLab`, `03_ValueIntelligence`, `04_VehicleExplorer` en Bento Grid `1920×1080`) | ✅ |
-| 7 | Verificación automatizada PBIR (`scripts/verify_report.py`, 55 checks) y suite E2E multi-página (`tests/`, 322 tests) | ✅ |
-| 8 | Portal introductorio HTML/CSS ([`html/index.html`](html/index.html)) en estética **Light Editorial (`#F8FAFC` / `#FFFFFF`) unificada con Power BI** + selector Claro/Oscuro, snapshot verificado, showroom filtrable y links a las 4 hojas | ✅ |
-| 9 | MCP: validación de modelo (`scripts/validate_model_mcp.py`) y flujo reproducible en CI ([`.github/workflows/pbip-validate.yml`](.github/workflows/pbip-validate.yml)) | ✅ |
-| 10 | Performance, documentación final, screenshots y ficha de portafolio | ✅ |
+| 1 | Repository architecture, PBIP structure & initial staging | ✅ |
+| 2 | Power Query cleaning & normalization (Price, HP, 0–100, Seats, Fuel, CC/Battery) | ✅ |
+| 3 | Star-schema dimensional model (`DimCompany`, `DimFuel`, `DimEngine`, `DimPriceSegment` → `FactVehicle`) | ✅ |
+| 4 | Data quality auditing (`qa_Cars_Audit`, natural-key collision & duplicate resolution) | ✅ |
+| 5 | Composite percentile scoring (`Performance Index`, `Value Index`, `Market Position`) & hedonic pricing | ✅ |
+| 6 | Unified Light Enterprise design system across 5 Power BI pages (`00_Home` + `01_MarketOverview` through `04_VehicleExplorer` in `1920×1080` Bento Grid) | ✅ |
+| 7 | Automated PBIR schema & UX/UI verification (`scripts/verify_report.py`, 55 checks) + 5-tier E2E test suite (`tests/`, 327 tests) | ✅ |
+| 8 | Companion Web Portal ([`html/index.html`](html/index.html)) in **Light Editorial (`#F8FAFC` / `#FFFFFF`)** with Light/Dark toggle, verified catalog snapshot, filterable showroom & PBIP inspector | ✅ |
+| 9 | Reproducible MCP model validator (`scripts/validate_model_mcp.py`) & GitHub Actions CI ([`.github/workflows/pbip-validate.yml`](.github/workflows/pbip-validate.yml)) | ✅ |
+| 10 | Performance audit, UX/UI & accessibility polish (`altText`, `tabOrder`, anti-overlap KPIs, searchable slicers), screenshots & portfolio documentation | ✅ |
 
-## Arquitectura de datos
+## Data Architecture
 
-**Ingesta consolidada en una sola fuente de verdad.** Todas las tablas del modelo (`FactVehicle`, `DimCompany`, `DimFuel`, `DimEngine`, tablas `qa_*`) referencian una única query de staging, `stg_Cars_Raw`, en vez de reprocesar el CSV crudo de forma independiente. Esto se corrigió durante el desarrollo (ver *Decisiones y hallazgos de calidad* abajo) para que el proyecto sea reproducible al clonarlo.
+**Single-source ingestion pipeline.** Every semantic table (`FactVehicle`, `DimCompany`, `DimFuel`, `DimEngine`, and `qa_*` audit tables) references a single staging query, `stg_Cars_Raw`, parameterized via `pDataFolder` with zero redundant CSV scans:
 
 ```
-stg_Cars_Raw (única lectura + limpieza del CSV, vía parámetro pDataFolder)
+stg_Cars_Raw (single CSV read + normalization via pDataFolder parameter)
       │
-      ├── FactVehicle   (hechos: un registro por vehículo)
-      ├── DimCompany    (marca, deduplicada)
-      ├── DimFuel       (grupo de combustible, deduplicado)
-      ├── DimEngine     (motor normalizado, deduplicado)
-      └── qa_*          (auditoría de calidad y duplicados)
+      ├── FactVehicle   (fact grain: 1 row per unique audited vehicle)
+      ├── DimCompany    (32 deduplicated OEM manufacturers)
+      ├── DimFuel       (standardized propulsion groups)
+      ├── DimEngine     (normalized engine & battery configurations)
+      └── qa_*          (data quality & duplicate audit tables)
 ```
 
-**Modelo semántico:** esquema en estrella, relaciones 1:* de `FactVehicle` hacia cada dimensión, formato **PBIP + TMDL** (texto plano) para que los cambios se puedan revisar como diffs legibles en cada Pull Request.
+**Semantic Model:** Star schema with active `1:*` single-direction relationships (`valueFilterBehavior: independent`) stored in plain-text **PBIP + TMDL** format for clean Git diffs and automated CI validation.
 
-### Reproducir el proyecto localmente
+### Local Setup & Reproduction
 
-1. Clona el repositorio y coloca el CSV en `data/raw/Cars Datasets 2025.csv`.
-2. Abre `CarsIntelligence.pbip` en Power BI Desktop.
-3. En **Transformar datos → Administrar parámetros**, actualiza `pDataFolder` con la ruta local a tu carpeta `data/raw`.
-4. Actualiza el modelo (Inicio → Actualizar).
+1. Clone the repository and place the source dataset at `data/raw/Cars Datasets 2025.csv`.
+2. Open `powerbi/CarsIntelligence.pbip` in Power BI Desktop.
+3. Under **Transform data → Manage parameters**, point `pDataFolder` to your local `data/raw` folder.
+4. Click **Refresh** to load all tables.
 
-## Modelo DAX
+## DAX Semantic Layer
 
-Todas las medidas viven centralizadas en una tabla aislada, **`_Measures`** (migradas desde `FactVehicle`/`DimCompany` antes de iniciar el Checkpoint 6), organizadas por `displayFolder`:
+All **71 measures** are centralized in a dedicated **`_Measures`** table organized by `displayFolder`:
 
-- **`_CORE`** — Conteos base (Vehicle Count, Company Count).
-- **`_PRICE` / `_PERFORMANCE`** — Estadísticos descriptivos (Average, Median, Min, Max) de precio, potencia, velocidad, aceleración y torque.
-- **`_PROFILE`** — Percentiles P25/P75 para entender la dispersión real del mercado.
-- **`_DATA_QUALITY`** — Tasa de calidad, vehículos con incidencias, colisiones de clave natural.
-- **`_SCORES`** — Índices de rendimiento y valor (Checkpoint 5): `Score HP`, `Score Speed`, `Score Acceleration`, `Score Torque`, `Performance Index`, `Score Price (Inverted)`, `Value Index`, `Market Position`. Percentil robusto (0–100) dentro del contexto de filtro activo (`ALLSELECTED`), con blancos propagados explícitamente en vez de tratados como 0.
+- **`_CORE`** — Catalog counts (`Vehicle Count`, `Company Count`).
+- **`_PRICE` / `_PERFORMANCE`** — Descriptive statistics (Mean, Median, Min, Max) for MSRP, horsepower, top speed, 0–100 km/h sprint, and torque.
+- **`_PROFILE`** — Interquartile P25/P75 dispersion benchmarks.
+- **`_DATA_QUALITY`** — Completeness rate, quality issue flags, and natural-key collision checks.
+- **`_SCORES` & Hedonic Engine** — Dynamic `ALLSELECTED` percentile indices (`Score HP`, `Score Speed`, `Score Acceleration`, `Score Torque`, `Performance Index`, `Score Price (inverted)`, `Value Index`) plus log-linear `Hedonic Fair Price`, `Hedonic Price Gap %`, and `Underpriced Gems Count`.
 
-**Columnas `(Static)` en `FactVehicle`** — versión paralela de los 8 scores anteriores, como columnas calculadas (contexto de fila nativo, referencian `ALL(FactVehicle)` en vez de `ALLSELECTED`). Se usan específicamente donde Power BI necesita un valor ya resuelto —Top N nativo y Filtro básico con checkboxes—, algo que una medida no puede ofrecer de forma confiable. Las medidas originales se mantienen para KPIs y gráficos que sí deben reaccionar a filtros de Company/Fuel/Engine. El porqué de esta distinción, con la cadena de errores que llevó a adoptarla, está documentado en [`docs/dax-gotchas.md`](docs/dax-gotchas.md).
+**Calculated `(Static)` Columns on `FactVehicle`:** Parallel row-context score columns evaluated over `ALL(FactVehicle)` power native Top N leaderboard subqueries and categorical slicing while dynamic measures respond to interactive filter context (documented in [`docs/dax-gotchas.md`](docs/dax-gotchas.md)).
 
-## Decisiones y hallazgos de calidad de datos
+## Data Quality Findings
 
-Durante el Checkpoint 4/5 se auditó la clave de identidad de vehículo (`Vehicle_NaturalKey`) y se encontraron 9 colisiones aparentes. La investigación reveló dos causas distintas, resueltas de forma diferenciada:
+Auditing `Vehicle_NaturalKey` uncovered 9 apparent collisions caused by two distinct patterns:
 
-1. **Clave insuficiente:** la clave original (`Company|Car_Name|Engine_Raw`) no distinguía variantes/trims con distinto precio, potencia o combustible. Se amplió a una huella de los 11 campos crudos del dataset.
-2. **Duplicados de carga reales:** tras ampliar la clave, quedaron 4 filas idénticas en todos los campos salvo el índice técnico — duplicados genuinos del CSV original. Se eliminaron.
+1. **Insufficient composite key:** `Company|Car_Name|Engine_Raw` failed to separate distinct trim/powertrain variants; expanding the natural key across all 11 raw attributes preserved legitimate trims.
+2. **True ingestion duplicates:** 4 rows were byte-identical across all attributes except row index and were removed cleanly.
 
-**Resultado:** de 1.218 filas originales → **1.214 vehículos únicos**, con 0 colisiones de clave natural.
+**Result:** **1,218 raw rows → 1,214 unique audited vehicles** with **0 natural-key collisions**.
 
-## Documentación técnica
+## Report Pages & Companion Web Portal
 
-- [`docs/design-system-premium.md`](docs/design-system-premium.md) — dirección visual del dashboard (paleta, tipografía, motion, inventario de componentes), grid de implementación en Full HD y convención de la página `_QA_DAX_Profiling`.
-- [`docs/dax-gotchas.md`](docs/dax-gotchas.md) — lecciones de DAX documentadas a partir de errores reales del proyecto (manejo de blancos, límites del Filtro básico sobre medidas, empates de `RANKX`, contexto de fila vs. agregación, y el criterio medida-vs-columna para ranking/Top N).
-- [`docs/mcp-validation-workflow.md`](docs/mcp-validation-workflow.md) — validación reproducible con Power BI Modeling MCP (`powerbi-modeling-mcp`), consultas DAX de auditoría y pipeline headless CI.
-- [`docs/performance-and-portfolio.md`](docs/performance-and-portfolio.md) — auditoría de performance VertiPaq/PBIR ($\le 20$ visuales por página), hallazgos del catálogo y ficha ejecutiva de portafolio.
-- [`.github/workflows/pbip-validate.yml`](.github/workflows/pbip-validate.yml) — workflow automático en GitHub Actions que ejecuta verificación PBIR, validador MCP/TMDL y la suite E2E en cada `push` y `pull_request`.
+- **Companion Web Portal:** [`html/index.html`](html/index.html) — Light Editorial (`#F8FAFC` / `#FFFFFF`) interactive showcase with Light/Dark theme switch, verified `DimPriceSegment` / `DimFuel` distributions, filterable 2025 vehicle showroom, and interactive PBIP page inspector.
+- **`00_Home`** (`a001c6b7a0e103746570`) — Clean English executive launchpad (`12` native visuals on a `36px` rhythmic grid) featuring 4 global KPIs, 4 elevated `actionButton` module cards (`PageNavigation`), non-truncated pill navigation, and architecture guide footer.
+- **`01_MarketOverview`** (`3f7688a2cc2e12e049b0`) — Catalog composition, median MSRP (`$42,795`), electrification share, segment horsepower bars, core-market positioning scatter (`<= $200K`), and Top 10 Best-Value leaders.
+- **`02_PerformanceLab`** (`deb9f8692d454328e800`) — Powertrain dynamics, `HP`, `Top Speed`, `0–100 km/h`, and `Torque` KPIs, sprint segment benchmarks, bubble dynamics matrix, and Top 10 track leaderboard.
+- **`03_ValueIntelligence`** (`c033c6b7a0e103746573`) — `Value Index`, `HP per $10K USD`, `Cost per HP`, hedonic fair-price arbitrage matrix (`<= $250K` core zoom), and **459** underpriced market gems (`<= -15%` vs. fair value).
+- **`04_VehicleExplorer`** (`d044c6b7a0e103746574`) — Searchable `1,214`-model & `91`-brand explorer, `Specific Output (HP/L)` & `EV Power Density (HP/kWh)`, multi-score quadrant, and master vehicle specification dossier.
 
-## Dataset
+## Technical Documentation
 
-Fuente: [Cars Datasets (2025) — Kaggle](https://www.kaggle.com/datasets/abdulmalik1518/cars-datasets-2025)
-Columnas originales: Company, Car Name, Engine, CC/Battery Capacity, HorsePower, Total Speed, Performance (0-100 km/h), Price, Fuel Type, Seats, Torque.
+- [`docs/design-system-premium.md`](docs/design-system-premium.md) — Color tokens, typography scale, Full HD `1920×1080` Bento Grid geometry, and `_QA_DAX_Profiling` conventions.
+- [`docs/ux-ui-audit-pages-01-04.md`](docs/ux-ui-audit-pages-01-04.md) — UX/UI, cross-page consistency, KPI anti-collision, navigation anti-truncation, and WCAG accessibility (`altText` + `tabOrder`) audit and implementation log.
+- [`docs/dax-gotchas.md`](docs/dax-gotchas.md) — Production DAX lessons learned (`BLANK()` propagation, Top N subquery constraints, `RANKX` ties, and measure-vs-column patterns).
+- [`docs/mcp-validation-workflow.md`](docs/mcp-validation-workflow.md) — Reproducible validation with `powerbi-modeling-mcp` and headless CI checks.
+- [`docs/performance-and-portfolio.md`](docs/performance-and-portfolio.md) — VertiPaq & PBIR visual budget audit (`<= 20` visuals/page) and executive portfolio brief.
+- [`.github/workflows/pbip-validate.yml`](.github/workflows/pbip-validate.yml) — Automated GitHub Actions workflow running PBIR, MCP/TMDL, and E2E suites on every `push` and `pull_request`.
 
-## Páginas del reporte y portal introductorio
-
-- **Portal Web Introductorio:** [`html/index.html`](html/index.html) — landing page en estética **Light Editorial (`#F8FAFC` / `#FFFFFF`) unificada con Power BI** e interruptor **Claro / Oscuro** (conserva el modo Obsidian), con snapshot de `DimPriceSegment`/`DimFuel`, galería filtrable de vehículos reales con barras de telemetría, inspector PBIP (71 medidas DAX) y enlaces directos a las 4 hojas analíticas.
-- **`00_Home`** (`a001c6b7a0e103746570`) — portada minimalista en tema claro (`#F8FAFC` / `#FFFFFF`) estilo web moderno con 12 visuales nativos (0 gráficos saturados), 4 KPIs globales, resumen de arquitectura y 4 tarjetas interactivas (`actionButton` con `PageNavigation`) + `pageNavigator` para viajar directamente a cada módulo.
-- **`01_MarketOverview`** (`3f7688a2cc2e12e049b0`) — panorama de catálogo, segmentos de precio, mix de motorización y posicionamiento general.
-- **`02_PerformanceLab`** (`deb9f8692d454328e800`) — dinámica de tren motriz, telemetría de pista (`HP`, `Speed`, `0-100`, `Torque`) y `Performance Index`.
-- **`03_ValueIntelligence`** (`c033c6b7a0e103746573`) — retorno por dólar (`HP per 10k USD`, `Price per HP`), modelo econométrico de `Hedonic Fair Price` y gemas subvaluadas (`459` vehículos con brecha $\le -15\%$).
-- **`04_VehicleExplorer`** (`d044c6b7a0e103746574`) — explorador granular por vehículo/marca, eficiencia (`Specific Output`, `EV Power Density`) y dossier maestro de especificaciones.
-
-## Verificación y pruebas automatizadas
+## Automated Verification & Test Suites
 
 ```bash
-python scripts/verify_report.py      # 55 checks de esquema PBIR, UTF-8 sin BOM, bindings DAX y colisiones
-python scripts/validate_model_mcp.py # Validador MCP/CI de modelo TMDL, staging M, 71 medidas DAX y presupuesto visual
-python tests/run_e2e_tests.py        # Suite E2E de 5 niveles (309 tests)
-python -m pytest tests/ -q           # Suite completa con mutaciones adversariales (322 tests)
+python scripts/verify_report.py      # 55 checks: PBIR schema, UTF-8 no-BOM, DAX bindings & zero collisions
+python scripts/validate_model_mcp.py # 11 checks: TMDL star schema, single-source M staging, 71 DAX measures & visual budget
+python tests/run_e2e_tests.py        # 5-tier E2E test suite (314 tests)
+python -m pytest tests/ -q           # Full pytest suite including adversarial mutation harness (327 tests)
 ```
 
-## Galería / Portafolio
+## Portfolio Preview
 
-| Módulos Analíticos y Arquitectura | Showroom de Modelos Reales (2025) |
+| Analytical Modules & BI Architecture | Featured 2025 Production Showroom |
 |---|---|
-| <img src="docs/assets/html-modules-preview.png" alt="Las 4 Hojas Analíticas y Arquitectura BI" width="420" /> | <img src="docs/assets/html-gallery-preview.png" alt="Modelos Reales del Catálogo 2025" width="420" /> |
-
-## Portafolio y uso
-
-- **Explorar sin licencia de Power BI**: abre [`html/index.html`](html/index.html) en tu navegador para recorrer el resumen ejecutivo, las métricas globales, las tarjetas de vehículos reales y el blueprint técnico de las 4 hojas analíticas.
-- **Explorar en Power BI Desktop**: abre [`powerbi/CarsIntelligence.pbip`](powerbi/CarsIntelligence.pbip) desde `00_Home` y viaja por `01_MarketOverview`, `02_PerformanceLab`, `03_ValueIntelligence` y `04_VehicleExplorer` aplicando los segmentadores interactivos de segmento, motorización, marca y alcance.
+| <img src="docs/assets/html-modules-preview.png" alt="4 Analytical BI Modules and Architecture" width="420" /> | <img src="docs/assets/html-gallery-preview.png" alt="Featured 2025 Production Models" width="420" /> |

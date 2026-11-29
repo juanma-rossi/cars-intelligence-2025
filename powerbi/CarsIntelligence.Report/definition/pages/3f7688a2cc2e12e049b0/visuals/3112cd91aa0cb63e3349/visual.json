@@ -7,32 +7,12 @@
     "z": 7000,
     "height": 774,
     "width": 444,
-    "tabOrder": 7000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimFuel"
-                    }
-                  },
-                  "Property": "Fuel_Group"
-                }
-              },
-              "queryRef": "DimFuel.Fuel_Group",
-              "nativeQueryRef": "Powertrain",
-              "active": true,
-              "displayName": "Powertrain"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -50,6 +30,26 @@
               "nativeQueryRef": "Price Segment",
               "active": true,
               "displayName": "Price Segment"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFuel"
+                    }
+                  },
+                  "Property": "Fuel_Group"
+                }
+              },
+              "queryRef": "DimFuel.Fuel_Group",
+              "nativeQueryRef": "Powertrain",
+              "active": true,
+              "displayName": "Powertrain"
             }
           ]
         },
@@ -159,7 +159,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -208,7 +208,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             }
@@ -234,7 +234,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F8FAFC'"
                     }
                   }
                 }
@@ -245,7 +245,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E293B'"
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
@@ -256,7 +256,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E293B'"
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
@@ -272,7 +272,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             }
@@ -454,7 +454,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Active Models by Powertrain (Petrol, Hybrid, Electric, Diesel) & Price Segment'"
+                  "Value": "'Active models by Powertrain (Petrol, Hybrid, Electric, Diesel) & Price Segment · Click cell to cross-filter'"
                 }
               }
             },
@@ -667,11 +667,21 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heatmap matrix of Active Catalog Models by Powertrain row and Price Segment column with conditional color gradient.'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": []
   }
 }

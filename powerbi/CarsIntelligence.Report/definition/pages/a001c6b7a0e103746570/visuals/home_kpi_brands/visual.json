@@ -3,11 +3,11 @@
   "name": "home_kpi_brands",
   "position": {
     "x": 504,
-    "y": 316,
+    "y": 324,
     "z": 4000,
-    "height": 124,
+    "height": 116,
     "width": 444,
-    "tabOrder": 4000
+    "tabOrder": 3200
   },
   "visual": {
     "visualType": "cardVisual",
@@ -34,6 +34,43 @@
       }
     },
     "objects": {
+      "layout": [
+        {
+          "properties": {
+            "cellPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "paddingIndividual": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "backgroundShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
       "value": [
         {
           "properties": {
@@ -61,7 +98,7 @@
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left'"
+                  "Value": "'left'"
                 }
               }
             }
@@ -134,7 +171,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Global OEM Brands'"
+                  "Value": "'Global OEM Manufacturers · All Tiers'"
                 }
               }
             },
@@ -143,7 +180,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#334155'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -166,7 +203,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'BelowValue'"
+                  "Value": "'belowValue'"
                 }
               }
             }
@@ -251,38 +288,38 @@
       "padding": [
         {
           "properties": {
-            "paddingSelection": {
+            "paddingIndividual": {
               "expr": {
                 "Literal": {
-                  "Value": "'Custom'"
+                  "Value": "true"
                 }
               }
             },
             "topMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "16L"
+                  "Value": "10L"
                 }
               }
             },
             "bottomMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "14L"
+                  "Value": "10L"
                 }
               }
             },
             "leftMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "20L"
+                  "Value": "16L"
                 }
               }
             },
             "rightMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "20L"
+                  "Value": "16L"
                 }
               }
             }
@@ -298,7 +335,7 @@
             "verticalSpacing": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "6L"
                 }
               }
             }
@@ -323,7 +360,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D9488'"
+                      "Value": "'#06B6D4'"
                     }
                   }
                 }
@@ -370,39 +407,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'32 Manufacturers Across All Tiers'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#64748B'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, sans-serif'"
+                  "Value": "false"
                 }
               }
             }
@@ -550,28 +555,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "2D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "2D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "4D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "4D"
                 }
               }
             }
@@ -585,6 +590,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Global KPI card showing total OEM manufacturers represented across all price segments.'"
                 }
               }
             }

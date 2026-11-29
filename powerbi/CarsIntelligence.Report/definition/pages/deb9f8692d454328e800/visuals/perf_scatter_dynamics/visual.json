@@ -7,7 +7,7 @@
     "z": 8000,
     "height": 540,
     "width": 912,
-    "tabOrder": 8000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -47,43 +47,6 @@
               },
               "queryRef": "DimFuel.Fuel_Group",
               "nativeQueryRef": "Powertrain"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Average HP"
-                }
-              },
-              "queryRef": "_Measures.Average HP",
-              "nativeQueryRef": "Horsepower (HP)",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Average Speed"
-                }
-              },
-              "queryRef": "_Measures.Average Speed",
-              "nativeQueryRef": "Top Speed (km/h)"
             }
           ]
         },
@@ -136,6 +99,43 @@
               "nativeQueryRef": "Torque (Nm)"
             }
           ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average HP"
+                }
+              },
+              "queryRef": "_Measures.Average HP",
+              "nativeQueryRef": "Horsepower (HP)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Speed"
+                }
+              },
+              "queryRef": "_Measures.Average Speed",
+              "nativeQueryRef": "Top Speed (km/h)"
+            }
+          ]
         }
       }
     },
@@ -148,7 +148,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2563EB'"
+                      "Value": "'#F43F5E'"
                     }
                   }
                 }
@@ -157,75 +157,20 @@
           },
           "selector": {
             "data": [],
-            "metadata": "DimFuel.Fuel_Group"
+            "metadata": "FactVehicle.Market Position (Static)"
           }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0D9488'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [],
-            "metadata": "DimFuel.Fuel_Group"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D97706'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [],
-            "metadata": "DimFuel.Fuel_Group"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E11D48'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [],
-            "metadata": "DimFuel.Fuel_Group"
-          }
-        }
-      ],
-      "markers": [
-        {
-          "properties": {}
         }
       ],
       "categoryAxis": [
         {
           "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Horsepower (HP)'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -233,17 +178,10 @@
                 }
               }
             },
-            "showAxisTitle": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Horsepower (HP)'"
+                  "Value": "9D"
                 }
               }
             },
@@ -258,6 +196,20 @@
                 }
               }
             },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            },
             "titleColor": {
               "solid": {
                 "color": {
@@ -266,20 +218,6 @@
                       "Value": "'#0F172A'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9.5D"
-                }
-              }
-            },
-            "titleFontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
                 }
               }
             },
@@ -314,6 +252,13 @@
       "valueAxis": [
         {
           "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top Speed (km/h)'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -321,17 +266,10 @@
                 }
               }
             },
-            "showAxisTitle": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top Speed (km/h)'"
+                  "Value": "9D"
                 }
               }
             },
@@ -346,6 +284,20 @@
                 }
               }
             },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            },
             "titleColor": {
               "solid": {
                 "color": {
@@ -354,20 +306,6 @@
                       "Value": "'#0F172A'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9.5D"
-                }
-              }
-            },
-            "titleFontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
                 }
               }
             },
@@ -423,6 +361,13 @@
                 }
               }
             },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -433,11 +378,17 @@
                   }
                 }
               }
-            },
-            "fontSize": {
+            }
+          }
+        }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "-30L"
                 }
               }
             }
@@ -449,6 +400,13 @@
       "title": [
         {
           "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Powertrain Dynamics Matrix: Top Speed vs. Horsepower'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -456,10 +414,10 @@
                 }
               }
             },
-            "text": {
+            "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "'Powertrain Dynamics Matrix'"
+                  "Value": "true"
                 }
               }
             },
@@ -494,17 +452,17 @@
       "subTitle": [
         {
           "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bubble size = Performance Index · Color by Powertrain · Hover for 0-100 s & Torque'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top Speed (km/h) vs. Horsepower (HP) · Sized by Performance Index · Color by Powertrain'"
                 }
               }
             },
@@ -615,6 +573,20 @@
                 }
               }
             },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BottomRight'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
             "color": {
               "solid": {
                 "color": {
@@ -626,31 +598,10 @@
                 }
               }
             },
-            "position": {
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "'Outer'"
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
-                }
-              }
-            },
-            "shadowBlur": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "shadowDistance": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
+                  "Value": "80D"
                 }
               }
             },
@@ -661,10 +612,24 @@
                 }
               }
             },
-            "transparency": {
+            "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -712,6 +677,100 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "border": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scatter plot of Horsepower versus Average MSRP for vehicles up to $200,000, colored by Market Position tier.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "customizeSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "verticalSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "spaceBelowSubTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAboveDivider": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAboveSubtitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }

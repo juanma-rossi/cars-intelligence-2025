@@ -3,11 +3,11 @@
   "name": "home_bi_summary",
   "position": {
     "x": 36,
-    "y": 852,
+    "y": 908,
     "z": 7000,
-    "height": 180,
+    "height": 136,
     "width": 1848,
-    "tabOrder": 7000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,39 +19,45 @@
               {
                 "textRuns": [
                   {
-                    "value": "ARQUITECTURA DEL PROYECTO BI · RESUMEN EJECUTIVO",
+                    "value": "MODEL ARCHITECTURE  ·  ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Bold",
-                      "fontSize": "11pt",
+                      "fontSize": "9.5pt",
                       "fontWeight": "bold",
                       "color": "#2563EB"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": "Cars Intelligence 2025 transforma 1.214 vehículos reales (32 marcas OEM) en un esquema estrella Power BI PBIP + TMDL con 62 medidas DAX en _Measures, scoring dinámico de percentiles (0–100) y regresión hedónica de precio justo.",
+                    "value": "Star Schema PBIP + TMDL  ·  Single-Source Staging (stg_Cars_Raw)  ·  4 Dimensions + FactVehicle (1,214 Models)  ·  71 Centralized DAX Measures  ·  100% Native Visuals",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9.5pt",
                       "color": "#0F172A"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               },
               {
                 "textRuns": [
                   {
-                    "value": "4 Hojas Nativas (1920×1080): 01 Market Overview (estructura y precio) · 02 Performance Lab (potencia y pista) · 03 Value Intelligence (arbitraje hedónico y 459 gemas) · 04 Vehicle Explorer (ficha técnica) · Portal Web complementario en html/index.html.",
+                    "value": "Quick Navigation: ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9pt",
+                      "color": "#334155"
+                    }
+                  },
+                  {
+                    "value": "Hold Ctrl + Click on any module card above in Power BI Desktop (single click in Power BI Service), or use the top-right page bar to jump across modules at any time.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#475569"
+                      "fontSize": "9pt",
+                      "color": "#64748B"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -60,6 +66,19 @@
     },
     "visualContainerObjects": {
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {
@@ -207,6 +226,40 @@
           }
         }
       ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "visualHeader": [
         {
           "properties": {
@@ -220,34 +273,13 @@
           }
         }
       ],
-      "padding": [
+      "general": [
         {
           "properties": {
-            "top": {
+            "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "28D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "28D"
+                  "Value": "'Executive summary footer detailing Star Schema PBIP + TMDL architecture, 71 DAX measures, and Ctrl + Click module navigation instructions.'"
                 }
               }
             }

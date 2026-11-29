@@ -7,7 +7,7 @@
     "z": 8000,
     "height": 540,
     "width": 912,
-    "tabOrder": 8000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -47,43 +47,6 @@
               },
               "queryRef": "DimPriceSegment.Segment_Name",
               "nativeQueryRef": "Segment_Name"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Score Price (inverted)"
-                }
-              },
-              "queryRef": "_Measures.Score Price (inverted)",
-              "nativeQueryRef": "Score Price (Inverted Percentile)",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Performance Index"
-                }
-              },
-              "queryRef": "_Measures.Performance Index",
-              "nativeQueryRef": "Performance Index (0-100)"
             }
           ]
         },
@@ -136,11 +99,67 @@
               "nativeQueryRef": "Score Acceleration"
             }
           ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Score Price (inverted)"
+                }
+              },
+              "queryRef": "_Measures.Score Price (inverted)",
+              "nativeQueryRef": "Score Price (Inverted Percentile)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Performance Index"
+                }
+              },
+              "queryRef": "_Measures.Performance Index",
+              "nativeQueryRef": "Performance Index (0-100)"
+            }
+          ]
         }
       }
     },
     "objects": {
       "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10B981'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [],
+            "metadata": "DimPriceSegment.Segment_Name"
+          }
+        },
         {
           "properties": {
             "fill": {
@@ -167,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D9488'"
+                      "Value": "'#F59E0B'"
                     }
                   }
                 }
@@ -186,7 +205,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D97706'"
+                      "Value": "'#8B5CF6'"
                     }
                   }
                 }
@@ -205,7 +224,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E11D48'"
+                      "Value": "'#F43F5E'"
                     }
                   }
                 }
@@ -243,7 +262,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Score Price (Inverted Percentile)'"
+                  "Value": "'Price Accessibility Score (0-100, Higher = Lower MSRP)'"
                 }
               }
             },
@@ -272,14 +291,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9D"
                 }
               }
             },
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -331,7 +350,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Performance Index (0-100)'"
+                  "Value": "'Composite Performance Index (0-100)'"
                 }
               }
             },
@@ -360,14 +379,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9D"
                 }
               }
             },
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -443,6 +462,19 @@
             }
           }
         }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "-30L"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -459,7 +491,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Multi-Score Telemetry Quadrant (Performance vs. Price Percentile)'"
+                  "Value": "'Multi-Score Telemetry Quadrant: Performance vs. Price Accessibility'"
                 }
               }
             },
@@ -504,7 +536,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Performance Index vs. Price Accessibility · Sized by HP · Color by Segment'"
+                  "Value": "'Upper-right = High Performance + Accessible Price · Sized by HP · Color by Segment'"
                 }
               }
             },
@@ -712,6 +744,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bubble scatter plot of Composite Performance Index versus Price Accessibility Score across all segments, sized by Horsepower.'"
                 }
               }
             }

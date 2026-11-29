@@ -7,7 +7,7 @@
     "z": 7600,
     "height": 220,
     "width": 444,
-    "tabOrder": 7600
+    "tabOrder": 6500
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -112,7 +112,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -127,6 +127,20 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
+            },
+            "labelOverflow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -167,6 +181,13 @@
                   "Value": "9D"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "35L"
+                }
+              }
             }
           }
         }
@@ -175,6 +196,13 @@
         {
           "properties": {
             "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -244,7 +272,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean horsepower output across vehicle market tiers'"
+                  "Value": "'Mean output (HP) across market tiers · Sorted High to Low'"
                 }
               }
             },
@@ -438,7 +466,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "20D"
                 }
               }
             }
@@ -452,6 +480,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Horizontal bar chart ranking Price Segments by Mean Horsepower (HP) descending.'"
                 }
               }
             }

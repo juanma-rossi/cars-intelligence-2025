@@ -7,7 +7,7 @@
     "z": 8000,
     "height": 540,
     "width": 912,
-    "tabOrder": 8000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -47,43 +47,6 @@
               },
               "queryRef": "DimFuel.Fuel_Group",
               "nativeQueryRef": "Fuel_Group"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Hedonic Fair Price"
-                }
-              },
-              "queryRef": "_Measures.Hedonic Fair Price",
-              "nativeQueryRef": "Hedonic Fair Price (USD)",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Average Price"
-                }
-              },
-              "queryRef": "_Measures.Average Price",
-              "nativeQueryRef": "Actual MSRP (USD)"
             }
           ]
         },
@@ -136,11 +99,67 @@
               "nativeQueryRef": "HP per $10k USD"
             }
           ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Hedonic Fair Price"
+                }
+              },
+              "queryRef": "_Measures.Hedonic Fair Price",
+              "nativeQueryRef": "Hedonic Fair Price (USD)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Price"
+                }
+              },
+              "queryRef": "_Measures.Average Price",
+              "nativeQueryRef": "Actual MSRP (USD)"
+            }
+          ]
         }
       }
     },
     "objects": {
       "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10B981'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [],
+            "metadata": "DimFuel.Fuel_Group"
+          }
+        },
         {
           "properties": {
             "fill": {
@@ -167,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D9488'"
+                      "Value": "'#06B6D4'"
                     }
                   }
                 }
@@ -186,7 +205,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D97706'"
+                      "Value": "'#F59E0B'"
                     }
                   }
                 }
@@ -205,7 +224,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E11D48'"
+                      "Value": "'#8B5CF6'"
                     }
                   }
                 }
@@ -272,14 +291,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9D"
                 }
               }
             },
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -331,7 +350,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Actual MSRP (USD)'"
+                  "Value": "'Actual Market MSRP (USD)'"
                 }
               }
             },
@@ -360,14 +379,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9D"
                 }
               }
             },
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -443,6 +462,19 @@
             }
           }
         }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "-30L"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -459,7 +491,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hedonic Pricing Arbitrage Matrix'"
+                  "Value": "'Hedonic Pricing Arbitrage Matrix: Actual vs. Fair Price'"
                 }
               }
             },
@@ -504,7 +536,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Actual Price vs. Hedonic Fair Price · Sized by Value Index · Color by Powertrain'"
+                  "Value": "'Core market zoom (MSRP <= $250K) · Below fair-price line = Underpriced Gem · Sized by Value Index'"
                 }
               }
             },
@@ -717,8 +749,73 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bubble scatter plot comparing Actual Market MSRP against Hedonic Fair Price for vehicles up to $250,000, sized by Value Index and colored by Powertrain.'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter_Hedonic_Price_Under_250k",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactVehicle"
+              }
+            },
+            "Property": "Price_Avg_USD"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactVehicle",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 4,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Price_Avg_USD"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "250000D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -7,7 +7,7 @@
     "z": 8000,
     "height": 540,
     "width": 912,
-    "tabOrder": 8000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -130,6 +130,25 @@
                 "color": {
                   "expr": {
                     "Literal": {
+                      "Value": "'#10B981'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [],
+            "metadata": "FactVehicle.Market Position (Static)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
                       "Value": "'#2563EB'"
                     }
                   }
@@ -149,7 +168,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D9488'"
+                      "Value": "'#06B6D4'"
                     }
                   }
                 }
@@ -168,7 +187,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D97706'"
+                      "Value": "'#F59E0B'"
                     }
                   }
                 }
@@ -187,7 +206,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E11D48'"
+                      "Value": "'#F43F5E'"
                     }
                   }
                 }
@@ -225,14 +244,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'MSRP ($k)'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000D"
+                  "Value": "'Average MSRP (USD)'"
                 }
               }
             },
@@ -261,14 +273,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9D"
                 }
               }
             },
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -349,14 +361,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9D"
                 }
               }
             },
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -432,6 +444,19 @@
             }
           }
         }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "-20L"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -493,7 +518,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'MSRP vs Horsepower across 1,196 models · Clustered by Market Position'"
+                  "Value": "'Core market zoom (MSRP <= $200K) · Color by Market Position · Hover for Value Score & 0-100 s'"
                 }
               }
             },
@@ -701,6 +726,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scatter plot of Horsepower versus Average MSRP for vehicles up to $200,000, colored by Market Position tier.'"
                 }
               }
             }

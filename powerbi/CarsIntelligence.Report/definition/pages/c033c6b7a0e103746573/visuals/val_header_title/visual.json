@@ -22,9 +22,18 @@
                     "value": "CARS INTELLIGENCE 2025",
                     "textStyle": {
                       "fontFamily": "Segoe UI Bold",
-                      "fontSize": "19pt",
+                      "fontSize": "18pt",
                       "fontWeight": "bold",
                       "color": "#0F172A"
+                    }
+                  },
+                  {
+                    "value": "  ·  03 · VALUE INTELLIGENCE",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Bold",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#2563EB"
                     }
                   }
                 ]
@@ -32,10 +41,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Value Intelligence · Hedonic Pricing, Cost Efficiency & Market Arbitrage",
+                    "value": "Value Intelligence · Hedonic Pricing, Cost Efficiency & Arbitrage · ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "9pt",
+                      "color": "#334155"
+                    }
+                  },
+                  {
+                    "value": "Filter segments or inspect models trading >=15% below fair price",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
                       "color": "#64748B"
                     }
                   }
@@ -140,6 +157,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cars Intelligence 2025 Module 03 header: Value Intelligence hedonic pricing, cost efficiency, and market arbitrage.'"
                 }
               }
             }

@@ -3,11 +3,11 @@
   "name": "home_hero_banner",
   "position": {
     "x": 180,
-    "y": 112,
+    "y": 120,
     "z": 2000,
     "height": 168,
     "width": 1560,
-    "tabOrder": 2000
+    "tabOrder": 2500
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "Automotive Intelligence 2025",
+                    "value": "GLOBAL AUTOMOTIVE BENCHMARKING SUITE  ·  2025 CATALOG EDITION",
                     "textStyle": {
                       "fontFamily": "Segoe UI Bold",
-                      "fontSize": "44pt",
+                      "fontSize": "9.5pt",
+                      "fontWeight": "bold",
+                      "color": "#2563EB"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Precision Market, Performance & Valuation Analytics",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Bold",
+                      "fontSize": "34pt",
                       "fontWeight": "bold",
                       "color": "#0F172A"
                     }
@@ -33,24 +47,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Plataforma analítica sobre 1.214 vehículos reales · 62 medidas DAX · Modelo de Precio Justo Hedónico",
+                    "value": "Explore 1,214 audited production vehicles across 32 OEMs — powered by 71 centralized DAX measures and hedonic fair-price modeling.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11.5pt",
                       "color": "#475569"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "center"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Selecciona cualquiera de los 4 módulos abajo (Ctrl + Clic en Desktop) o usa el navegador superior.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#2563EB"
                     }
                   }
                 ],
@@ -133,7 +134,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
                 }
               }
             },
@@ -155,6 +156,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hero banner: Precision Market, Performance and Valuation Analytics across 1,214 audited 2025 production vehicles and 32 OEM brands.'"
                 }
               }
             }

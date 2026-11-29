@@ -185,6 +185,11 @@ def check_file_encodings(reporter, repo_root):
                         json_parse_failures.append(f"{rel}: unexpected dropShadow[{ds_idx}] property {sorted(extra_ds)}")
                 if _find_invalid_subquery_entity_refs(parsed_json):
                     json_parse_failures.append(f"{rel}: Subquery expression contains illegal SourceRef.Entity instead of Source")
+                if parsed_json.get("visual", {}).get("visualType") == "cardVisual" and any(pid in rel for pid in ("a001c6b7a0e103746570", "3f7688a2cc2e12e049b0", "deb9f8692d454328e800", "c033c6b7a0e103746573", "d044c6b7a0e103746574")):
+                    for lbl_obj in parsed_json.get("visual", {}).get("objects", {}).get("label", []):
+                        pos_lit = lbl_obj.get("properties", {}).get("position", {}).get("expr", {}).get("Literal", {}).get("Value")
+                        if pos_lit in ("'BelowValue'", "'AboveValue'"):
+                            json_parse_failures.append(f"{rel}: cardVisual label.position uses invalid PascalCase {pos_lit} instead of camelCase")
         except UnicodeDecodeError:
             reporter.log_fail("JSON UTF-8 Valid", f"{rel} is not valid UTF-8")
         except json.JSONDecodeError as jde:

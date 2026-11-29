@@ -7,7 +7,7 @@
     "z": 7500,
     "height": 220,
     "width": 444,
-    "tabOrder": 7500
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "gauge",
@@ -80,7 +80,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D9488'"
+                      "Value": "'#8B5CF6'"
                     }
                   }
                 }
@@ -125,6 +125,37 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "target": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
                 }
               }
             }
@@ -177,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price Competitiveness Percentile Cockpit'"
+                  "Value": "'Price Accessibility Percentile Cockpit'"
                 }
               }
             },
@@ -222,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Inverted Price Percentile (Higher = More Accessible)'"
+                  "Value": "'Inverted Price Percentile (Higher = More Accessible vs. Baseline)'"
                 }
               }
             },
@@ -430,6 +461,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gauge showing Inverted Price Accessibility Percentile (0 to 100, higher means more affordable) against the market baseline.'"
                 }
               }
             }

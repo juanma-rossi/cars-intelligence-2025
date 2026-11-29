@@ -7,7 +7,7 @@
     "z": 7500,
     "height": 220,
     "width": 444,
-    "tabOrder": 7500
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "gauge",
@@ -131,6 +131,37 @@
           }
         }
       ],
+      "target": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "calloutValue": [
         {
           "properties": {
@@ -222,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selected Portfolio Score vs. Unfiltered Market Baseline'"
+                  "Value": "'Selected Portfolio Score (0-100) vs. Amber All-Market Baseline'"
                 }
               }
             },
@@ -430,6 +461,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gauge comparing active selection Performance Index (0 to 100) against the unfiltered market average target.'"
                 }
               }
             }
