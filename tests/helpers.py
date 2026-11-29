@@ -48,7 +48,7 @@ def load_semantic_model() -> TMDLModel:
     """Parses all TMDL files in the semantic model definition."""
     model = TMDLModel()
     tmdl_pattern = os.path.join(SEMANTIC_MODEL_DIR, "**", "*.tmdl")
-    for file_path in glob.glob(tmdl_pattern, recursive=True):
+    for file_path in sorted(glob.glob(tmdl_pattern, recursive=True)):
         rel_path = os.path.relpath(file_path, REPO_ROOT)
         with open(file_path, "rb") as f:
             raw_bytes = f.read()
@@ -165,7 +165,7 @@ def load_report_page(page_dir: str = PAGE1_DIR) -> ReportPage:
 
     visuals: List[VisualContainer] = []
     visual_pattern = os.path.join(page_dir, "visuals", "*", "visual.json")
-    for vf in glob.glob(visual_pattern):
+    for vf in sorted(glob.glob(visual_pattern)):
         vid = os.path.basename(os.path.dirname(vf))
         with open(vf, "r", encoding="utf-8") as f:
             v_data = json.load(f)

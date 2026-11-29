@@ -92,8 +92,8 @@ def check_file_encodings(reporter, repo_root):
     tmdl_pattern = os.path.join(repo_root, "powerbi/**/*.tmdl")
     json_pattern = os.path.join(repo_root, "powerbi/**/*.json")
     
-    tmdl_files = glob.glob(tmdl_pattern, recursive=True)
-    json_files = glob.glob(json_pattern, recursive=True)
+    tmdl_files = sorted(glob.glob(tmdl_pattern, recursive=True))
+    json_files = sorted(glob.glob(json_pattern, recursive=True))
 
     # 1. TMDL Validation
     tmdl_bom_failures = []
@@ -221,7 +221,7 @@ def check_svg_removals(reporter, repo_root):
         "imageControl"
     ]
 
-    powerbi_files = glob.glob(os.path.join(repo_root, "powerbi/**/*"), recursive=True)
+    powerbi_files = sorted(glob.glob(os.path.join(repo_root, "powerbi/**/*"), recursive=True))
     found_matches = []
     for f in powerbi_files:
         if os.path.isdir(f):
@@ -246,7 +246,7 @@ def load_semantic_model(repo_root):
     """Extract all table, column, and measure definitions from TMDL files."""
     model_tables = {}
     tmdl_dir = os.path.join(repo_root, "powerbi/CarsIntelligence.SemanticModel/definition/tables")
-    for tf in glob.glob(os.path.join(tmdl_dir, "*.tmdl")):
+    for tf in sorted(glob.glob(os.path.join(tmdl_dir, "*.tmdl"))):
         with open(tf, "r", encoding="utf-8") as f:
             content = f.read()
 
@@ -285,7 +285,7 @@ def check_market_overview_visuals(reporter, repo_root, model_tables):
     else:
         reporter.log_fail("Canvas Resolution", f"Canvas is {canvas_width}x{canvas_height}, expected 1920x1080")
 
-    visual_files = glob.glob(os.path.join(page_dir, "visuals/*/visual.json"))
+    visual_files = sorted(glob.glob(os.path.join(page_dir, "visuals/*/visual.json")))
     expected_count = 15
     if len(visual_files) == expected_count:
         reporter.log_pass("Visual Container Count", f"Exactly {len(visual_files)} visual containers on 01_MarketOverview")
@@ -442,7 +442,7 @@ def _validate_page_common(reporter, repo_root, model_tables, page_id, display_na
     else:
         reporter.log_fail(f"{label_prefix} Canvas Resolution", f"Canvas is {canvas_width}x{canvas_height}, expected 1920x1080")
 
-    visual_files = glob.glob(os.path.join(page_dir, "visuals/*/visual.json"))
+    visual_files = sorted(glob.glob(os.path.join(page_dir, "visuals/*/visual.json")))
     if len(visual_files) == expected_count:
         reporter.log_pass(f"{label_prefix} Visual Count", f"Exactly {len(visual_files)} visual containers on {display_name}")
     else:
@@ -516,7 +516,7 @@ def _finalize_bindings_and_svg(reporter, repo_root, model_tables, page_dir, disp
     else:
         reporter.log_fail(f"{label_prefix} Data Bindings", f"Binding failures detected: {binding_errors}")
 
-    page_files = glob.glob(os.path.join(page_dir, "**/*"), recursive=True)
+    page_files = sorted(glob.glob(os.path.join(page_dir, "**/*"), recursive=True))
     svg_keywords = ["<svg", "data:image/svg", "imagecontrol"]
     page_svg_hits = []
     for f in page_files:
